@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conciliación SAT vs SAE</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="startupGate" class="startup-gate">
+    <div class="startup-card">
+      <div class="startup-eyebrow">Aviso Importante</div>
+      <h2>Campos mínimos para que la conciliación funcione correctamente</h2>
+      <p class="startup-copy">
+        Verifica que ambos archivos contengan estos campos antes de continuar. Si falta alguno, el sistema puede generar hojas vacías o diferencias incompletas.
+      </p>
+
+      <div class="startup-grid">
+        <section class="req-card">
+          <h3>SAT</h3>
+          <ul class="req-list">
+            <li>RFC emisor</li>
+            <li>Fecha de emisión</li>
+            <li>SubTotal</li>
+            <li>IVA</li>
+            <li>Total</li>
+          </ul>
+        </section>
+
+        <section class="req-card">
+          <h3>SAE</h3>
+          <ul class="req-list">
+            <li>RFC</li>
+            <li>Fecha de recepción o Fecha de documento</li>
+            <li>Subtotal</li>
+            <li>I.V.A.</li>
+            <li>Importe total o Total del documento</li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="startup-note">
+        Campos complementarios como I.E.P.S., ISR RET, IVA RET, Descuento total, Total Trasladados y Total Original XML son opcionales para enriquecer el reporte.
+      </p>
+
+      <div class="startup-actions">
+        <button id="btnContinue" class="btn primary">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Conciliación SAT vs SAE</h1>
+        <p>Relación por RFC • SAT: Emisión • SAE: Recepción</p>
+      </div>
+      <div class="badge">ICONET</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Archivos</h2>
+
+        <div class="row">
+          <div class="label">SAT (xlsx)</div>
+          <button id="btnSat" class="btn">Seleccionar</button>
+        </div>
+        <div id="satPath" class="path muted">No seleccionado</div>
+
+        <div class="row mt">
+          <div class="label">SAE (xls/xlsx)</div>
+          <button id="btnSae" class="btn">Seleccionar</button>
+        </div>
+        <div id="saePath" class="path muted">No seleccionado</div>
+      </section>
+
+      <section class="card">
+        <h2>Periodo</h2>
+
+        <div class="row">
+          <div class="label">Mes (YYYY-MM)</div>
+          <input id="mes" class="input" type="month" />
+        </div>
+
+        <div class="row mt">
+          <div class="label">Salida</div>
+          <button id="btnOut" class="btn">Guardar como…</button>
+        </div>
+        <div id="outPath" class="path muted">No seleccionado</div>
+
+        <div class="actions mt2">
+          <button id="btnRun" class="btn primary" disabled>Generar conciliación</button>
+          <div id="status" class="status muted">Listo</div>
+        </div>
+      </section>
+
+      <section class="card wide">
+        <h2>Resultados</h2>
+
+        <div class="kpis">
+          <div class="kpi"><div class="k">RFC SAT</div><div id="kSat" class="v">—</div></div>
+          <div class="kpi"><div class="k">RFC SAE</div><div id="kSae" class="v">—</div></div>
+          <div class="kpi"><div class="k">OK</div><div id="kOk" class="v">—</div></div>
+          <div class="kpi"><div class="k">REVISAR</div><div id="kRev" class="v">—</div></div>
+          <div class="kpi"><div class="k">NO_EN_SAT</div><div id="kNoSat" class="v">—</div></div>
+          <div class="kpi"><div class="k">NO_EN_SAE</div><div id="kNoSae" class="v">—</div></div>
+        </div>
+
+        <div class="row mt2">
+          <button id="btnOpenFile" class="btn" disabled>Abrir archivo</button>
+          <button id="btnOpenFolder" class="btn" disabled>Abrir carpeta</button>
+        </div>
+
+        <div id="lastOut" class="path muted mt">—</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>By Luis Sandova Iconet</span>
+      <span class="muted">Conciliación por RFC</span>
+    </footer>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

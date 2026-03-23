@@ -1,0 +1,50 @@
+{
+  "name": "conciliador-electron",
+  "version": "1.0.2",
+  "description": "Herramienta para control de compras SAT vs SAE por RFC",
+  "main": "electron/main.js",
+  "author": "ICONET",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "minimist": "^1.2.8",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "mx.iconet.conciliador",
+    "productName": "Conciliador SAT vs SAE",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "core/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Conciliador SAT vs SAE"
+    }
+  }
+}
